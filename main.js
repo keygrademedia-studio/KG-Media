@@ -11,11 +11,11 @@
   function attach(video, src, preview) {
     if (src.type === "mp4") { video.src = src.url; return null; }
     if (src.type !== "hls") return null;
-    if (video.canPlayType("application/vnd.apple.mpegurl")) { video.src = src.url; return null; }
     if (window.Hls && window.Hls.isSupported()) {
       var h = new window.Hls({ capLevelToPlayerSize: true, startLevel: preview ? 0 : -1, maxBufferLength: preview ? 8 : 30 });
       h.loadSource(src.url); h.attachMedia(video); return h;
     }
+    if (video.canPlayType("application/vnd.apple.mpegurl")) { video.src = src.url; return null; }
     return null;
   }
   function safePlay(v) { var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; var q = v.play(); if (q && q.catch) q.catch(function () {}); }); }
